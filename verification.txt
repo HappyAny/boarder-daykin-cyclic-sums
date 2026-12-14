@@ -1,0 +1,28 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Blocks.lean
+Checking Bounds.lean
+'Cyclic.bound_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.bound_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.refute_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.refute_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Limit.lean
+'Cyclic.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.optA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.optB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogBound.lean
+'Cyclic.log_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.log_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Separation.lean
+'Cyclic.separation_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclic.separation_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicSums.lean
+Cyclic.convergence (R : Cyclic.Row) : Cyclic.Converges R (Cyclic.optimum R)
+Cyclic.optA : Cyclic.optimum Cyclic.Row.A ≤ 1.484052
+Cyclic.optB : Cyclic.optimum Cyclic.Row.B ≤ 1.483014
+Cyclic.separation_A {x y t : ℝ} (hx : 0 < x) (hy : 0 < y) (ht : 0 ≤ t) (hu : t ≤ 1)
+  (hbal : t * Real.log x + (1 - t) * Real.log y = 0) (n : ℕ) (hn : 100000 ≤ n) :
+  Cyclic.best Cyclic.Row.A n < Cyclic.original Cyclic.Row.A x y t
+Cyclic.separation_B {x y t : ℝ} (hx : 0 < x) (hy : 0 < y) (ht : 0 ≤ t) (hu : t ≤ 1)
+  (hbal : t * Real.log x + (1 - t) * Real.log y = 0) (n : ℕ) (hn : 100000 ≤ n) :
+  Cyclic.best Cyclic.Row.B n < Cyclic.original Cyclic.Row.B x y t
+All 11 axiom reports match the expected set.

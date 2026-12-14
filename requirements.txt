@@ -1,0 +1,2 @@
+# Only make_separation.py requires a third-party package.
+sympy==1.14.0

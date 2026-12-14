@@ -1,0 +1,134 @@
+% Adapted from apstemplate.tex, REVTeX 4.2, American Physical Society.
+% Mathematical research note. No journal submission or affiliation.
+\documentclass[aps,prl,reprint,groupedaddress,amsmath,amssymb]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\begin{document}
+\title{Sharper upper bounds for two cyclic sums of Boarder and Daykin}
+\author{Research note}
+\noaffiliation
+\date{14 December 2026}
+\begin{abstract}
+Boarder and Daykin suggested asymptotic values for a collection of cyclic ratios in 1973. We improve two entries by allowing a free ratio within each pair of nonzero terms. The limiting means exist and are at most 1.484052 and 1.483014. We prove that the corresponding balanced geometric models have means of at least 1.484075 and 1.483055. The improvement therefore persists under arbitrary tuning of the original geometric ratios. We give Lean proofs and rational certificates.
+\end{abstract}
+\maketitle
+
+\textit{Two four-site sums.}---Let $x_0,\ldots,x_{n-1}$ be nonnegative real numbers. Read subscripts modulo $n$ and require every denominator to be positive. In Table 2 on p.~214, Boarder and Daykin~\cite{bd} gave numerical upper estimates for several cyclic means. On p.~216 they expressed hope that the estimates gave the correct asymptotic values. We examine the rows $abc/bd$ and $abd/ac$. The letters in each part of this notation denote a sum.
+
+For $(a,b,c,d)=(x_i,x_{i+1},x_{i+2},x_{i+3})$ define
+\begin{equation}
+ A=\frac{a+b+c}{b+d},\qquad B=\frac{a+b+d}{a+c}.
+\end{equation}
+For $R=A,B$ write
+\begin{equation}
+ m_R(n)=\inf_x\frac1n\sum_{i=0}^{n-1}R(x_i,x_{i+1},x_{i+2},x_{i+3}).
+\end{equation}
+ Both denominators have a gap. The ordinary Shapiro sum and its extensions with consecutive denominators have a separate literature~\cite{baston,sadov,survey}. In particular, the comparison in Ref.~\cite{sadov}, Remark 3.1, concerns the row $a/bcd$ in the notation of Ref.~\cite{bd}.
+
+\textit{Main result.}---The limits $c_R=\lim_{n\to\infty}m_R(n)$ exist and satisfy
+\begin{equation}
+ c_A\le1.484052,\qquad c_B\le1.483014.
+\end{equation}
+The estimates in Table 2 are 1.48408 and 1.48306, respectively. We prove a strict improvement even after allowing for rounding and optimizing the geometric parameters. The original upper estimates remain valid. We do not determine the sharp constants.
+
+\textit{Existence of the two limits.}---A state is a triple $(a,b,c)$. Appending $d$ gives the state $(b,c,d)$ at cost $R(a,b,c,d)$. A closed walk of length $n$ specifies a cyclic word with the same total cost. The repeated triple records the wrap at its end.
+
+For either row, a state $(a,b,c)$ on a valid cycle satisfies $a+c>0$. For $A$ this follows from the preceding window. For $B$ it follows from the current window. Hence one can append $1,1,1$ and then $a,b,c$ to return to the state. All six windows have positive denominators. One may insert any number of ones at $(1,1,1)$ for cost $3/2$ each.
+
+For a fixed word of length $m$ and mean $y$, write $n-6=mj+\ell$ with $0\le\ell<m$. Repeat its cycle $j$ times, take this detour and insert $\ell$ ones. Its mean is at most $y+C/n$, where $C$ depends only on the fixed word. Choosing $y$ arbitrarily close to the infimum over all lengths proves
+\begin{equation}
+ c_R:=\lim_{n\to\infty}m_R(n)=\inf_{n\ge1}m_R(n).
+\end{equation}
+
+\textit{A free ratio inside each pair.}---Let $P=(1,b,0)$, $F=(1,1,1)$ and $D=(1,r,r^2)$ with $b,r>0$. Positive rescaling of a walk preserves every cost. A step from $D$ to $rD$ costs
+\begin{align}
+ D_A(r)&=1/r+1/(1+r^2),\\
+ D_B(r)&=r+1/(1+r^2).
+\end{align}
+For $v>0$ the string $(1,b,0,0,v,vb,0)$ takes four steps from $P$ to $vP$. Summing their costs gives
+\begin{align}
+ S_A(b,v)&=2+2/b+b+b/v,\\
+ S_B(b,v)&=2+2b+(1+v)/b.
+\end{align}
+The sparse part of sequence (7) in Ref.~\cite{bd} uses pairs of successive geometric entries separated by two zeros. A ratio $y$ on the underlying grid forces $b=y$ and $v=y^4$. Reversal replaces ratios by reciprocals, up to a shift and scaling. We allow $b$ and $v$ to vary independently. The ratio inside each pair can then change without altering the scale between pairs.
+
+\textit{Construction for every length.}---Set $b=9/10$, $p=5$ and
+\begin{equation}
+ (t,q)=\begin{cases}
+ (29/28,11)& R=A,\\
+ (61/59,14)& R=B.
+ \end{cases}
+\end{equation}
+Use $r=t^p$, $v=t^{-q}$ and $L=4p+q$. Thus $v^pr^q=1$. For $n\ge9$, write $n-9=Lj+\ell$ with $0\le\ell<L$.
+
+Start at $P$ and traverse $pj$ sparse blocks. At the resulting scale $v^{pj}$, move to $F$, insert $\ell$ ones, then move to $D$. Traverse $qj$ dense steps. The scale returns to one. Move from $D$ to $P$.
+
+Each move between different states appends the three entries of the destination. Let $K_R$ be the sum of the nine window costs in the string $P,F,D,P$ at unit scale. All denominators are positive. With $W_R=pS_R(b,v)+qD_R(r)$, the resulting mean is
+\begin{equation}
+ \frac{jW_R+K_R+3\ell/2}{Lj+9+\ell}.\label{mean}
+\end{equation}
+Direct rational substitution gives $W_R/L\le C_R$ with
+\begin{align*}
+ C_A&=1.484052,& K_A&<14.613,& L_A&=31,\\
+ C_B&=1.483014,& K_B&<14.513,& L_B&=34.
+\end{align*}
+At $\ell=0,L$ we have $K_R+3\ell/2\le C_R(9+\ell)+2$. Linearity gives the entire interval. Consequently,
+\begin{equation}
+ m_R(n)\le C_R+2/n \quad(n\ge9),\qquad c_R\le C_R.
+ \label{new}
+\end{equation}
+At $n=100000$ Eq.~(\ref{mean}) gives $1.4840668831$ and $1.4830300503$, rounded to ten decimal places. Both values lie below the corresponding rounding intervals in Table 2.
+
+\textit{Comparison across the full parameter range.}---Could one obtain this improvement by tuning sequence (7)? Its balanced interior mean is
+\begin{equation}
+ G_R=\theta D_R(x)+(1-\theta)S_R(y,y^4)/4,
+\end{equation}
+where $x,y>0$, $0\le\theta\le1$ and
+\begin{equation}
+ \theta\log x+(1-\theta)\log y=0.\label{balance}
+\end{equation}
+This expresses Eq.~(13) of Ref.~\cite{bd} in the direction of traversal. We prove
+\begin{equation}
+ G_A\ge T_A=1.484075,\quad G_B\ge T_B=1.483055.
+ \label{old}
+\end{equation}
+These lower bounds apply to the balanced interior formula. They imply no universal lower bound for $m_R(n)$. Since both ratios range over all positive numbers, reversing the geometric grid does not change this comparison.
+
+Put $s_A=-1.3214$ and $s_B=0.6944$. For $g(z)=D_R(z)$ and $g(z)=S_R(z,z^4)/4$ we use the same affine function of $\log z$,
+\begin{equation}
+ g(z)\ge T_R+s_R\log z\qquad(z>0).
+ \label{pointwise}
+\end{equation}
+The weighted sum cancels the log terms by Eq.~(\ref{balance}). To check Eq.~(\ref{pointwise}), define
+\begin{align}
+ \LL(z)&=\frac{(z-1)(10z^2+19z+1)}{3z(z^2+6z+3)},&
+ \UU(z)&=-\LL(1/z).
+\end{align}
+Both bounds coincide with $\log z$ at one. The identity
+\begin{equation}
+ \frac{d}{dz}\big(\log z-\LL(z)\big)=
+ \frac{(z-1)^5}{z^2(z^2+6z+3)^2}
+\end{equation}
+gives $\LL(z)\le\log z\le\UU(z)$. Use $H_A=\LL$ and $H_B=\UU$ to account for the signs of $s_R$.
+
+Clear positive denominators in $g-T_R-s_RH_R$ and call the numerator $N$. For the dense and sparse functions, respectively, choose the rational centers
+\begin{align*}
+ (a_{AD},a_{AS})&=(1.19485,0.908985),\\
+ (a_{BD},a_{BS})&=(1.180833,0.8906).
+\end{align*}
+Divide $N(z)$ by $(z-a)^2$. In all four cases the quotient and the linear remainder have positive coefficients. This proves Eq.~(\ref{pointwise}) for all positive $z$. The centers specify the complete calculation. The accompanying code generates the four identities over the rationals. Lean checks them independently.
+
+\textit{Scope.}---For every $n\ge100000$ both new finite means lie below the respective lower bounds in Eq.~(\ref{old}). The comparison holds even with unrestricted tuning of the balanced ratios. Our argument leaves the exact values of $c_A,c_B$ undetermined. The two rows share one historical expectation. We make no claim of priority. The two bounds do not concern the classical Shapiro sum.
+
+\textit{Verification.}---The Lean files prove both limits, the uniform bounds and the separation inequalities. A separate fraction calculation checks 195 finite cyclic words. The long words at $n=100000$ use Eq.~(\ref{mean}) in exact arithmetic. Bibliographic interpretation and priority fall outside the formal proofs. The \href{https://github.com/HappyAny/boarder-daykin-cyclic-sums}{project repository} includes the sources and reproduction instructions.
+
+\begin{thebibliography}{9}
+\bibitem{bd} J. C. Boarder and D. E. Daykin, \href{https://doi.org/10.1017/S0013091500009949}{Proc. Edinburgh Math. Soc. \textbf{18}, 209 (1973)}, esp. pp. 212--216.
+\bibitem{baston} V. J. Baston, \href{https://doi.org/10.1017/S0013091500010221}{Proc. Edinburgh Math. Soc. \textbf{19}, 115 (1974)}.
+\bibitem{sadov} S. Sadov, \href{https://arxiv.org/abs/1509.01578}{Lower bound for cyclic sums of Diananda type}, arXiv:1509.01578 (2015).
+\bibitem{survey} S. Sadov, \href{https://arxiv.org/abs/2212.05968}{Beyond Shapiro's problem: from cyclic sums to \lq\lq graphic\rq\rq\ sums}, arXiv:2212.05968 (2022).
+\end{thebibliography}
+\end{document}
